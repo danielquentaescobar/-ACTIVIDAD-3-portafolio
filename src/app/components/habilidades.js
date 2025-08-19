@@ -1,0 +1,225 @@
+"use client";
+
+import { useState, useEffect } from 'react';
+import { useResponsive, getResponsiveValue } from '../hooks/useResponsive';
+
+export default function Habilidades({ onBack }) {
+  const [isVisible, setIsVisible] = useState(false);
+  const screenSize = useResponsive();
+
+  useEffect(() => {
+    setIsVisible(true);
+  }, []);
+
+  const skillCategories = [
+    {
+      name: "FRONTEND",
+      icon: "🎨",
+      skills: [
+        { name: "React/Next.js", icon: "⚛️" },
+        { name: "JavaScript/TypeScript", icon: "🟨" },
+        { name: "CSS/SCSS", icon: "🎨" },
+        { name: "HTML5", icon: "🌐" }
+      ]
+    },
+    {
+      name: "BACKEND",
+      icon: "⚙️",
+      skills: [
+        { name: "Node.js", icon: "🟢" },
+        { name: "Python", icon: "🐍" },
+        { name: "APIs REST", icon: "🔗" },
+        { name: "PostgreSQL", icon: "🐘" }
+      ]
+    },
+    {
+      name: "HERRAMIENTAS",
+      icon: "🛠️",
+      skills: [
+        { name: "Git/GitHub", icon: "🐙" },
+        { name: "Figma", icon: "🎨" },
+        { name: "Tailwind CSS", icon: "💨" },
+        { name: "WordPress", icon: "📝" }
+      ]
+    }
+  ];
+
+  const styles = {
+    container: {
+      position: 'fixed',
+      top: 0,
+      left: 0,
+      width: '100vw',
+      height: '100vh',
+      background: 'linear-gradient(135deg, #065f46 0%, #059669 25%, #10b981 50%, #34d399 75%, #6ee7b7 100%)',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      fontFamily: "'Courier New', 'Consolas', monospace",
+      color: 'white',
+      opacity: isVisible ? 1 : 0,
+      transition: 'opacity 0.5s ease',
+      zIndex: 1000,
+      padding: getResponsiveValue('20px', '30px', '40px', screenSize),
+      overflowY: 'auto'
+    },
+    mainContent: {
+      maxWidth: '1200px',
+      padding: getResponsiveValue('0 15px', '0 25px', '0 40px', screenSize),
+      width: '100%'
+    },
+    header: {
+      textAlign: 'center',
+      marginBottom: getResponsiveValue('25px', '35px', '40px', screenSize)
+    },
+    title: {
+      fontSize: getResponsiveValue('24px', '28px', '32px', screenSize),
+      fontWeight: 'bold',
+      letterSpacing: getResponsiveValue('2px', '2.5px', '3px', screenSize),
+      marginBottom: '10px',
+      textTransform: 'uppercase'
+    },
+    subtitle: {
+      fontSize: getResponsiveValue('12px', '13px', '14px', screenSize),
+      color: 'rgba(255, 255, 255, 0.7)',
+      letterSpacing: getResponsiveValue('1px', '1.5px', '2px', screenSize)
+    },
+    categoriesContainer: {
+      display: 'grid',
+      gridTemplateColumns: screenSize.isMobile ? '1fr' : 'repeat(auto-fit, minmax(350px, 1fr))',
+      gap: getResponsiveValue('15px', '20px', '25px', screenSize),
+      marginTop: '30px'
+    },
+    categoryCard: {
+      background: 'rgba(6, 95, 70, 0.3)',
+      border: '1px solid rgba(110, 231, 183, 0.4)',
+      borderRadius: '15px',
+      padding: getResponsiveValue('15px', '20px', '25px', screenSize),
+      backdropFilter: 'blur(15px)',
+      transition: 'all 0.3s ease',
+      boxShadow: '0 4px 25px rgba(5, 150, 105, 0.2)'
+    },
+    categoryHeader: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: getResponsiveValue('10px', '12px', '15px', screenSize),
+      marginBottom: getResponsiveValue('15px', '18px', '20px', screenSize)
+    },
+    categoryIcon: {
+      width: getResponsiveValue('32px', '36px', '40px', screenSize),
+      height: getResponsiveValue('32px', '36px', '40px', screenSize),
+      background: 'rgba(255, 255, 255, 0.1)',
+      border: '1px solid rgba(255, 255, 255, 0.3)',
+      borderRadius: '50%',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      padding: getResponsiveValue('6px', '7px', '8px', screenSize)
+    },
+    categoryIconImg: {
+      width: getResponsiveValue('18px', '20px', '24px', screenSize),
+      height: getResponsiveValue('18px', '20px', '24px', screenSize),
+      filter: 'invert(1) brightness(0.9)'
+    },
+    categoryName: {
+      fontSize: getResponsiveValue('14px', '15px', '16px', screenSize),
+      fontWeight: 'bold',
+      letterSpacing: '1px'
+    },
+    skillsList: {
+      display: 'flex',
+      flexDirection: 'column',
+      gap: getResponsiveValue('8px', '10px', '12px', screenSize)
+    },
+    skillItem: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: getResponsiveValue('8px', '10px', '12px', screenSize),
+      padding: getResponsiveValue('6px 0', '8px 0', '10px 0', screenSize),
+      borderBottom: '1px solid rgba(255, 255, 255, 0.1)'
+    },
+    skillIcon: {
+      width: getResponsiveValue('14px', '16px', '18px', screenSize),
+      height: getResponsiveValue('14px', '16px', '18px', screenSize),
+      filter: 'invert(1) brightness(0.8)'
+    },
+    skillName: {
+      fontSize: getResponsiveValue('12px', '13px', '14px', screenSize),
+      fontWeight: 'bold',
+      letterSpacing: '0.5px',
+      color: 'rgba(255, 255, 255, 0.9)'
+    },
+    backButton: {
+      position: 'absolute',
+      top: getResponsiveValue('15px', '25px', '40px', screenSize),
+      right: getResponsiveValue('15px', '25px', '40px', screenSize),
+      background: 'rgba(255, 255, 255, 0.1)',
+      border: '1px solid rgba(255, 255, 255, 0.3)',
+      borderRadius: '50%',
+      width: getResponsiveValue('40px', '45px', '50px', screenSize),
+      height: getResponsiveValue('40px', '45px', '50px', screenSize),
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      cursor: 'pointer',
+      fontSize: getResponsiveValue('16px', '18px', '20px', screenSize),
+      color: 'white',
+      transition: 'background 0.2s ease',
+      backdropFilter: 'blur(10px)'
+    }
+  };
+
+  return (
+    <div style={styles.container}>
+      {/* Botón de regreso */}
+      <button 
+        style={styles.backButton}
+        onClick={() => onBack && onBack()}
+        onMouseEnter={(e) => e.target.style.background = 'rgba(255, 255, 255, 0.2)'}
+        onMouseLeave={(e) => e.target.style.background = 'rgba(255, 255, 255, 0.1)'}
+      >
+        ✕
+      </button>
+
+      <div style={styles.mainContent}>
+        <div style={styles.header}>
+          <h1 style={styles.title}>Habilidades Técnicas</h1>
+          <p style={styles.subtitle}>Stack Tecnológico & Expertise</p>
+        </div>
+
+        <div style={styles.categoriesContainer}>
+          {skillCategories.map((category, index) => (
+            <div
+              key={index}
+              style={styles.categoryCard}
+              onMouseEnter={(e) => e.target.style.background = 'rgba(255, 255, 255, 0.05)'}
+              onMouseLeave={(e) => e.target.style.background = 'rgba(0, 0, 0, 0.8)'}
+            >
+              <div style={styles.categoryHeader}>
+                <div style={styles.categoryIcon}>
+                  <span style={{fontSize: getResponsiveValue('18px', '20px', '24px', screenSize)}}>
+                    {category.icon}
+                  </span>
+                </div>
+                <div style={styles.categoryName}>
+                  {category.name}
+                </div>
+              </div>
+
+              <div style={styles.skillsList}>
+                {category.skills.map((skill, skillIndex) => (
+                  <div key={skillIndex} style={styles.skillItem}>
+                    <span style={{fontSize: getResponsiveValue('14px', '16px', '18px', screenSize)}}>
+                      {skill.icon}
+                    </span>
+                    <div style={styles.skillName}>{skill.name}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
